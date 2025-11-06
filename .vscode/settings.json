@@ -1,0 +1,6 @@
+{
+  // Disable built-in CSS/SCSS/Less validation so Tailwind at-rules don't trigger false "Unknown at rule" diagnostics
+  "css.validate": false,
+  "scss.validate": false,
+  "less.validate": false
+}

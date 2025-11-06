@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 192 15% 94%;
+    --foreground: 210 29% 24%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 29% 24%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 29% 24%;
+
+    --primary: 4 100% 69%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 29% 24%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 192 15% 88%;
+    --muted-foreground: 210 15% 45%;
+
+    --accent: 37 90% 51%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 192 15% 85%;
+    --input: 192 15% 85%;
+    --ring: 4 100% 69%;
+
+    --radius: 0.5rem;
+
+    /* Custom gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(4 100% 69%), hsl(37 90% 51%));
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%), hsl(192 15% 97%));
+    
+    /* Shadows */
+    --shadow-elegant: 0 10px 30px -10px hsl(4 100% 69% / 0.2);
+    --shadow-card: 0 4px 6px -1px hsl(0 0% 0% / 0.1);
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 210 29% 12%;
+    --foreground: 0 0% 95%;
+
+    --card: 210 29% 16%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 210 29% 16%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 4 100% 69%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 29% 20%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 210 29% 20%;
+    --muted-foreground: 210 15% 65%;
+
+    --accent: 37 90% 51%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 95%;
+
+    --border: 210 29% 24%;
+    --input: 210 29% 24%;
+    --ring: 4 100% 69%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer utilities {
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+  
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+  
+  .shadow-elegant {
+    box-shadow: var(--shadow-elegant);
+  }
+  
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+  
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+}
